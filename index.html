@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onesource IT Solutions — Practical AI for Organisations</title>
+<meta name="description" content="Onesource IT Solutions helps organisations move from scattered AI experiments to everyday, well-governed use of AI — consulting, training and solutions.">
+<meta property="og:title" content="Onesource IT Solutions — Practical AI for Organisations">
+<meta property="og:description" content="From trying AI to using it every day: readiness checks, rollout, training, pilots and solutions — with a specialism in regulated sectors.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onesourceitsolutions.co.uk/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F1B2D'/%3E%3Crect x='0' y='0' width='10' height='64' fill='%23F2A23A'/%3E%3Ctext x='37' y='44' font-family='Arial' font-weight='700' font-size='32' fill='%23F6F5F0' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1B2D; --navy-2:#16253A; --navy-line:#2C4060;
+    --cream:#F6F5F0; --card:#FFFEFB; --line:#DDD9CF;
+    --ink:#1B2638; --muted:#4A5568; --soft:#6B7686;
+    --amber:#F2A23A; --amber-ink:#9A520A; --cyan:#5CC8D7; --blue:#1F5F8B;
+    --mono:'JetBrains Mono','Courier New',monospace;
+    --sans:'IBM Plex Sans',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.55;font-size:18px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-family:var(--mono);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-ink)}
+  h1,h2,h3{line-height:1.15;color:var(--navy)}
+  h2{font-size:clamp(28px,4vw,42px);font-weight:600;margin:10px 0 18px}
+  h3{font-size:21px;font-weight:600;margin-bottom:8px}
+  p.lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:760px}
+  section{padding:84px 0}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:rgba(15,27,45,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--navy-line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);font-weight:700;font-size:18px}
+  .brand-mark{width:12px;height:28px;background:var(--amber);border-radius:2px}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav ul a{text-decoration:none;color:#C9D3E0;font-size:15px}
+  .nav ul a:hover{color:var(--cream)}
+  .btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:10px;padding:13px 22px;font-size:16px;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-amber{background:var(--amber);color:var(--navy)}
+  .btn-ghost{border:1px solid var(--navy-line);color:var(--cream)}
+  .nav .btn{padding:9px 16px;font-size:14px}
+
+  /* hero */
+  .hero{position:relative;background:var(--navy);color:var(--cream);padding:110px 0 96px;overflow:hidden}
+  .hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--amber)}
+  .hero .eyebrow{color:var(--cyan)}
+  .hero h1{color:var(--cream);font-size:clamp(38px,6.2vw,72px);font-weight:700;margin:18px 0 24px;max-width:900px}
+  .hero p{color:#C9D3E0;font-size:clamp(18px,2.4vw,23px);max-width:760px}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  .hero .sectors{margin-top:48px;font-family:var(--mono);font-size:14px;color:#8FA0B5;letter-spacing:.04em}
+
+  /* cards */
+  .grid{display:grid;gap:20px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .card p{color:var(--muted);font-size:16.5px}
+  .problem .card{border-top:5px solid var(--amber)}
+  .help{padding-top:0}
+  .offer{border-top:5px solid var(--blue);position:relative}
+  .lead-offer{border-top-color:var(--amber);background:#FFF8EC}
+  .flag{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--navy);color:var(--amber);border-radius:999px;padding:4px 10px;margin-bottom:12px}
+
+  /* stages */
+  .stages{background:#EDEAE2}
+  .stage{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;position:relative}
+  .stage .num{font-family:var(--mono);font-size:40px;font-weight:600;color:var(--amber);line-height:1}
+  .stage .dur{font-family:var(--mono);font-size:13px;color:var(--blue);margin:14px 0 6px;letter-spacing:.06em;text-transform:uppercase}
+  .stage p{color:var(--muted);font-size:16px}
+  .stage .get{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+  .stage .get b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:4px;font-weight:600}
+  .note{margin-top:22px;color:var(--soft);font-size:15px}
+
+  /* how */
+  .how .card{border-left:6px solid var(--blue)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag{font-family:var(--mono);font-size:12.5px;background:#E8EEF4;color:var(--blue);border-radius:999px;padding:5px 11px}
+
+  /* why */
+  .why{background:var(--navy);color:var(--cream)}
+  .why .eyebrow{color:var(--cyan)}
+  .why h2{color:var(--cream)}
+  .why .card{background:var(--navy-2);border-color:var(--navy-line)}
+  .why .card h3{color:var(--cream)}
+  .why .card p{color:#C9D3E0}
+
+  /* cta */
+  .cta-box{background:var(--cyan);border-radius:20px;padding:48px;display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+  .cta-box h2{margin-top:0}
+  .cta-box p{color:var(--navy);font-size:18px}
+  .contact{background:var(--navy);color:var(--cream);border-radius:14px;padding:28px}
+  .contact .eyebrow{color:var(--amber)}
+  .contact a{display:block;text-decoration:none;font-size:18px;margin-top:10px;word-break:break-word}
+  .contact a:hover{text-decoration:underline}
+  .contact .btn{margin-top:18px;text-align:center}
+
+  footer{background:var(--navy);color:#8FA0B5;padding:36px 0;font-size:14px}
+  footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+  footer strong{color:var(--cream)}
+
+  @media (max-width:960px){
+    .g4{grid-template-columns:repeat(2,1fr)}
+    .g3{grid-template-columns:1fr}
+    .cta-box{grid-template-columns:1fr;padding:32px}
+    .nav ul{display:none}
+  }
+  @media (max-width:600px){
+    body{font-size:17px}
+    section{padding:60px 0}
+    .g4{grid-template-columns:1fr}
+    .hero{padding:72px 0 64px}
+    .card,.stage{padding:22px}
+    .nav .btn{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Onesource IT Solutions home"><span class="brand-mark" aria-hidden="true"></span>Onesource IT Solutions</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#problem">The problem</a></li>
+        <li><a href="#help">Who we help</a></li>
+        <li><a href="#offer">How it works</a></li>
+        <li><a href="#how">How we work</a></li>
+        <li><a href="#why">Why us</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-amber" href="#contact">Book a readiness call</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">From trying AI to using it every day</p>
+    <h1>Practical AI for organisations.</h1>
+    <p>Most organisations are stuck between experimenting with AI and using it with confidence. We help you get from scattered experiments to everyday, measurable and well-governed use of AI — inside the Microsoft, Google or cloud platforms you already run.</p>
+    <div class="ctas">
+      <a class="btn btn-amber" href="#contact">Start with a readiness check</a>
+      <a class="btn btn-ghost" href="#help">See how we help</a>
+    </div>
+    <p class="sectors">Consulting · Training · Solutions · Specialists in regulated sectors</p>
+  </div>
+</section>
+
+<section class="problem" id="problem">
+  <div class="wrap">
+    <p class="eyebrow">The problem</p>
+    <h2>Your staff are already using AI. The question is how.</h2>
+    <p class="lead">Without clear rules, the cautious avoid AI and the confident overshare. Either way, the organisation carries the risk and misses the value.</p>
+    <div class="grid g4" style="margin-top:36px">
+      <div class="card"><h3>Shadow AI</h3><p>Work documents go into personal ChatGPT, Gemini or Claude accounts — free or paid — where consumer data terms apply.</p></div>
+      <div class="card"><h3>No clear data rules</h3><p>Staff don’t know what they may paste in, so behaviour varies from team to team and person to person.</p></div>
+      <div class="card"><h3>Pilots that never scale</h3><p>A few enthusiasts save time, but no workflow is redesigned and nobody can show the value.</p></div>
+      <div class="card"><h3>Regulation is moving</h3><p>Data protection law, sector regulators, donors and the EU AI Act all expect you to know where and how AI is used.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="help" id="help">
+  <div class="wrap">
+    <p class="eyebrow">Who we help</p>
+    <h2>Four ways to work with us.</h2>
+    <p class="lead">Start with the one that fits where you are today. Many clients begin with training and move on to consulting.</p>
+    <div class="grid g4" style="margin-top:36px">
+      <div class="card offer lead-offer"><span class="flag">Specialism</span><h3>AI for regulated organisations</h3><p>For government, healthcare, finance and donor-funded programmes. Adoption mapped to data protection law, sector rules and donor requirements.</p></div>
+      <div class="card offer"><h3>AI quick-start for businesses</h3><p>For small and growing businesses. The right tools, clear rules and a handful of everyday tasks that save time from week one.</p></div>
+      <div class="card offer"><h3>AI training</h3><p>Hands-on sessions for teams, managers and beginners, built around your people’s real work: safe use, prompting and checking AI output.</p></div>
+      <div class="card offer"><h3>AI solutions</h3><p>Workflows, automations and assistants grounded in your own documents, built on Microsoft 365 and leading AI platforms.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="stages" id="offer">
+  <div class="wrap">
+    <p class="eyebrow">How an engagement works</p>
+    <h2>Four stages. Start anywhere, stop at any stage.</h2>
+    <p class="lead">Each stage leaves you with something you keep — and a clear view of what comes next.</p>
+    <div class="grid g4" style="margin-top:36px">
+      <div class="stage">
+        <span class="num">01</span>
+        <span class="dur">1–2 weeks</span>
+        <h3>Readiness and risk check</h3>
+        <p>We map which AI tools are in use (including unofficial ones), where your data flows, and which rules apply to you.</p>
+        <p class="get"><b>You get</b>A scored readiness report, a risk register and a prioritised plan.</p>
+      </div>
+      <div class="stage">
+        <span class="num">02</span>
+        <span class="dur">2–4 weeks</span>
+        <h3>Safe-use rollout</h3>
+        <p>We help you choose approved tools, set data rules and privacy settings, write your acceptable-use policy and train staff.</p>
+        <p class="get"><b>You get</b>Approved tools, clear data rules, a policy and hands-on staff sessions.</p>
+      </div>
+      <div class="stage">
+        <span class="num">03</span>
+        <span class="dur">4–8 weeks</span>
+        <h3>Grounded pilots</h3>
+        <p>We build two or three real workflows on your own documents: memos, minutes, briefs, reports and trackers.</p>
+        <p class="get"><b>You get</b>Working pilots, time-saved measures and a reusable prompt library.</p>
+      </div>
+      <div class="stage">
+        <span class="num">04</span>
+        <span class="dur">Ongoing</span>
+        <h3>Governed scale</h3>
+        <p>We extend AI to teams with human approval steps, quality checks, monitoring and an AI management system.</p>
+        <p class="get"><b>You get</b>An operating model, controls, evaluation reports and quarterly reviews.</p>
+      </div>
+    </div>
+    <p class="note">Durations are indicative and depend on the size of your organisation.</p>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How we work</p>
+    <h2>Practical, platform-neutral and grounded in your rules.</h2>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card">
+        <h3>Platform-neutral</h3>
+        <p>We work with what you already pay for. The question is which plan, contract and data region fits your rules — not which model is fashionable.</p>
+        <div class="tags"><span class="tag">Microsoft 365 Copilot</span><span class="tag">Google Gemini</span><span class="tag">Anthropic Claude</span><span class="tag">ChatGPT Enterprise</span><span class="tag">Azure OpenAI</span><span class="tag">AWS Bedrock</span></div>
+      </div>
+      <div class="card">
+        <h3>Grounded in your rules</h3>
+        <p>We map your use of AI to data protection law, sector and donor requirements, and recognised AI governance frameworks.</p>
+        <div class="tags"><span class="tag">NDPA 2023</span><span class="tag">UK GDPR</span><span class="tag">ISO/IEC 42001</span><span class="tag">NIST AI RMF</span><span class="tag">EU AI Act</span></div>
+      </div>
+      <div class="card">
+        <h3>People decide</h3>
+        <p>Every workflow we build has a human checkpoint before anything is sent, signed, approved or paid. AI takes the first pass; your people take the last one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <p class="eyebrow">Why Onesource</p>
+    <h2>Advisers who can also configure the tools.</h2>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card"><h3>Cross-sector experience</h3><p>IT consultancy across government, finance and healthcare, including organisations with demanding regulatory requirements.</p></div>
+      <div class="card"><h3>Hands-on technical depth</h3><p>Deep Microsoft 365 administration, network infrastructure and quality assurance experience — we set things up, not just advise.</p></div>
+      <div class="card"><h3>Ready-made staff training</h3><p>Tested sessions on safe use, prompting and catching AI mistakes, tailored to each team’s real work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-box">
+      <div>
+        <p class="eyebrow" style="color:var(--navy)">Next step</p>
+        <h2>Start with a 30-minute readiness conversation.</h2>
+        <p>Complete our AI Readiness and Risk Check and we’ll walk through the results with you. You’ll come away knowing where you stand and which stage to start with.</p>
+      </div>
+      <div class="contact">
+        <p class="eyebrow">Contact</p>
+        <a href="mailto:info@onesourceitsolutions.co.uk">info@onesourceitsolutions.co.uk</a>
+        <a href="tel:+447539051093">+44 7539 051 093</a>
+        <a class="btn btn-amber" href="mailto:info@onesourceitsolutions.co.uk?subject=AI%20readiness%20call">Book a readiness call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div><strong>Onesource IT Solutions Ltd</strong><br>Registered in England and Wales · Company number 07547827</div>
+    <div><strong>Onesource I.T Solutions Limited</strong><br>Registered in Nigeria · RC 8288956</div>
+    <div>© <span id="yr">2026</span> Onesource IT Solutions<br>onesourceitsolutions.co.uk</div>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
